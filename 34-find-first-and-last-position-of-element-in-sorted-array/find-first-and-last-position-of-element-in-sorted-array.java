@@ -18,7 +18,8 @@ class Solution {
         }
         l=0;
         high=nums.length-1;
-        while(l<=high){
+        if(first!=-1){
+            while(l<=high){
             int mid=(l+high)/2;
             if(nums[mid]==target){
                 second=mid;
@@ -29,6 +30,9 @@ class Solution {
                 l=mid+1;
             }
         }
+
+        }
+        
         arr[0]=first;
         arr[1]=second;
         return arr;
