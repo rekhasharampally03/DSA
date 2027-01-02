@@ -1,29 +1,23 @@
 class Solution {
     public int secondHighest(String s) {
-        TreeSet<Integer>l=new TreeSet<>();
-        int ans=-1;
+        //List<Integer>l=new ArrayList<>();
+        int max=Integer.MIN_VALUE;
+        int second=Integer.MIN_VALUE;
 
         for(int i=0;i<s.length();i++){
             char a=s.charAt(i);
             if(Character.isDigit(a)){
-                l.add(a-'0');
-
-            }
-        }
-        int index=l.size()-2;
-        int count=0;
-        if(l.size()>1){
-            for(int x:l){
-                if(count==index){
-                    ans=x;
-                    break;
+                int n=a-'0';
+                if(n>max){
+                    second=max;
+                    max=n;
+                }else if(n>second && n!=max){
+                    second=n;
                 }
-                count++;
-                
-            }
 
+            }
         }
-        return ans;
+        return second!=Integer.MIN_VALUE?second:-1;
 
     }
 }
